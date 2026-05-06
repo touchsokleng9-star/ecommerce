@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIOLET | BEAUTY</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://googleapis.com" rel="stylesheet">
+<link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+
+<!-- ═══════════ NAVIGATION ═══════════ -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" onclick="showPage('home')">
+      <div class="logo-icon"><i class="fa-solid fa-spa"></i></div>
+      <div>
+        <div class="logo-text">VIOLET</div>
+        <div class="logo-sub">Beauty</div>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a onclick="showPage('home');closeMobileMenu()" id="nav-home" class="active"> Home </a></li>
+      <li><a onclick="showPage('about');closeMobileMenu()" id="nav-about"> About </a></li>
+      <li class="dropdown" id="prod-dropdown">
+        <a id="nav-products" onclick="handleProductsNav(event)"> Products
+          <i class="fa-solid fa-chevron-down" style="font-size:9px"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a onclick="filterAndGo('skincare');closeMobileMenu()"> Skincare</a>
+          <a onclick="filterAndGo('lipstick');closeMobileMenu()"> Lipstick</a>
+          <a onclick="filterAndGo('haircare');closeMobileMenu()"> Hair Care</a>
+          <a onclick="filterAndGo('perfume');closeMobileMenu()"></i> Perfume</a>
+          <a onclick="filterAndGo('others');closeMobileMenu()"> Others</a>
+        </div>
+      </li>
+      <li><a onclick="showPage('contact');closeMobileMenu()" id="nav-contact"> Contact</a></li>
+    </ul>
+
+    <div class="nav-icons">
+      <li class="mobile-search-item">
+        <div class="search-wrap" id="search-wrap-mobile">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search products…" oninput="handleSearch(this.value)">
+        </div>
+      </li>
+      <button class="icon-btn" onclick="showPage('favorites')" title="Favourites">
+        <i class="fa-regular fa-heart" id="fav-icon"></i>
+        <span class="badge" id="fav-badge" style="display:none">0</span>
+      </button>
+      <button class="icon-btn" onclick="toggleCart()" title="Cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="badge" id="cart-badge">3</span>
+      </button>
+      <button class="icon-btn" onclick="toggleLogin()" title="Account">
+        <i class="fa-regular fa-user"></i>
+      </button>
+    </div>
+
+    <!-- Hamburger — only visible on mobile -->
+    <button class="menu-toggle" id="menu-toggle" onclick="toggleMenu()">
+      <i class="fa-solid fa-bars" id="menu-icon"></i>
+    </button>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <i class="fa-solid fa-sparkles" style="color:var(--blush)"></i>
+        New Collection 2026
+      </div>
+      <h1>Reveal Your<br><em>Natural Glow</em></h1>
+      <p>Elevate your skincare ritual with premium, effective formulations crafted for every skin type and tone.</p>
+      <div class="btn-group">
+        <button class="btn-primary" onclick="showPage('products')">
+          <i class="fa-solid fa-arrow-right"></i> Explore Products
+        </button>
+        <button class="btn-outline" onclick="showPage('about')">
+          <i class="fa-regular fa-circle-play"></i> View Collection
+        </button>
+      </div>
+      <div class="stats-row">
+        <div><div class="stat-num">12K+</div><div class="stat-label">Happy Customers</div></div>
+        <div><div class="stat-num">98%</div><div class="stat-label">Natural Ingredients</div></div>
+        <div><div class="stat-num">50+</div><div class="stat-label">Products</div></div>
+      </div>
+    </div>
+
+    <div class="hero-img-wrap">
+      <div class="hero-blob">
+        <!--
+          ★ REPLACE src with your hero model photo.
+          Recommended size: 800 × 960 px (portrait).
+          Example: src="images/hero-model.jpg"
+        -->
+        <img src="Image/logo1.jpg" alt="Hero model"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="img-ph">
+          <i class="fa-solid fa-image"></i>
+          <span>Hero Photo 800×960</span>
+        </div>
+      </div>
+      <div class="float-card fc1">
+        <i class="fa-solid fa-certificate"></i>
+        <div><strong>Cruelty-Free</strong><span>100% Vegan</span></div>
+      </div>
+      <div class="float-card fc2">
+        <i class="fa-solid fa-star"></i>
+        <div><strong>4.9 Rating</strong><span>12K+ Reviews</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="sec">
+    <div class="sec-tag">Browse by Category</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
+      <div class="sec-title">Shop by <em>Category</em></div>
+      <button class="btn-outline" onclick="showPage('products')"><i class="fa-solid fa-arrow-right"></i> View All</button>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="filterAndGo('skincare')">
+        <div class="cat-circle"><i class="fa-solid fa-droplet"></i></div>
+        <div class="cat-name">Skincare</div>
+      </div>
+      <div class="cat-card" onclick="filterAndGo('lipstick')">
+        <div class="cat-circle"><i class="fa-solid fa-eye-dropper"></i></div>
+        <div class="cat-name">Lipstick</div>
+      </div>
+      <div class="cat-card" onclick="filterAndGo('haircare')">
+        <div class="cat-circle"><i class="fa-solid fa-wind"></i></div>
+        <div class="cat-name">Hair Care</div>
+      </div>
+      <div class="cat-card" onclick="filterAndGo('perfume')">
+        <div class="cat-circle"><i class="fa-solid fa-bottle-droplet"></i></div>
+        <div class="cat-name">Perfume</div>
+      </div>
+      <div class="cat-card" onclick="filterAndGo('others')">
+        <div class="cat-circle"><i class="fa-solid fa-wand-sparkles"></i></div>
+        <div class="cat-name">Others</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PRODUCT IMAGE BANK
+  ══════════════════════════════════════════ -->
+<div id="product-images" aria-hidden="true" style="display:none">
+
+  <img data-product-id="1"  src="Image/hope.jpg"        alt="Hope Lip Gloss">
+  <img data-product-id="2"  src="Image/hair_care.jpg"   alt="Hair Care">
+  <img data-product-id="3"  src="Image/perfume.jpg"     alt="Perfume">
+  <img data-product-id="4"  src="Image/luna.jpg"        alt="Luna Cream">
+  <img data-product-id="5"  src="Image/cetaphil.jpg"    alt="Cetaphil Cleanser">
+  <img data-product-id="6"  src="Image/cerave.jpg"      alt="CeraVe Moisturizer">
+  <img data-product-id="7"  src="Image/3ce.jpg"         alt="3CE Lipstick">
+  <img data-product-id="8"  src="Image/chanel.jpg"      alt="Chanel Mist">
+  <img data-product-id="9"  src="Image/dior.jpg"        alt="Dior Lip Palette">
+  <img data-product-id="10" src="Image/push_lash.jpg"   alt="Push Lash Mascara">
+  <img data-product-id="11" src="Image/blush.jpg"       alt="Blush Powder">
+  <img data-product-id="12" src="Image/bb.jpg"          alt="BB Cream">
+
+  <img data-product-id="13" src="Image/olay.jpg"        alt="Olay Serum">
+  <img data-product-id="14" src="Image/bloom.jpg"       alt="Bloom Moisturizer">
+  <img data-product-id="15" src="Image/lotus.jpg"       alt="Lotus Face Wash">
+  <img data-product-id="16" src="Image/roman.jpg"       alt="Romand Lip Tint">
+  <img data-product-id="17" src="Image/kiko.jpg"        alt="Kiko Lipstick">
+  <img data-product-id="18" src="Image/klorane.jpg"     alt="Klorane Shampoo">
+  <img data-product-id="19" src="Image/panten.jpg"      alt="Pantene Conditioner">
+  <img data-product-id="20" src="Image/avalon.jpg"      alt="Avalon Hair Oil">
+  <img data-product-id="21" src="Image/valentino.jpg"   alt="Valentino Perfume">
+  <img data-product-id="22" src="Image/gucci.jpg"       alt="Gucci Perfume">
+  <img data-product-id="23" src="Image/versace.jpg"     alt="Versace Perfume">
+  <img data-product-id="24" src="Image/chi.jpg"         alt="CHI Hair Spray">
+  <img data-product-id="25" src="Image/nars.jpg"        alt="NARS Foundation">
+  <img data-product-id="26" src="Image/sephora.jpg"     alt="Sephora Serum">
+  <img data-product-id="27" src="Image/tarte.jpg"       alt="Tarte Concealer">
+  <img data-product-id="28" src="Image/milk.jpg"        alt="Milk Primer">
+  <img data-product-id="29" src="Image/avocado.jpg"     alt="Avocado Mask">
+
+</div>
+
+  <!-- BEST SELLERS — JS reads #product-images above and fills this grid -->
+  <div style="background:#fff;padding:80px 0">
+    <div style="max-width:1280px;margin:0 auto;padding:0 80px">
+      <div style="text-align:center" class="sec-tag">Trending Now</div>
+      <div style="text-align:center" class="sec-title">Best <em>Sellers</em></div>
+      <div class="prod-grid" id="bestsellers-grid"></div>
+      <div style="text-align:center;margin-top:42px">
+        <button class="btn-outline" onclick="showPage('products')">
+          <i class="fa-solid fa-grid-2"></i> View All Products
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY US -->
+  <div class="sec">
+    <div style="text-align:center" class="sec-tag">Our Promise</div>
+    <div style="text-align:center" class="sec-title">Why Choose <em>Us</em></div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Dermatologically Tested</h3>
+        <p>Every product is rigorously tested by certified dermatologists to ensure your skin stays safe and glowing.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fa-solid fa-seedling"></i></div>
+        <h3>Natural Ingredients</h3>
+        <p>Clean, honest formulas sourced from nature — free from parabens, sulfates, and artificial fragrances.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fa-solid fa-paw"></i></div>
+        <h3>Cruelty-Free</h3>
+        <p>Proudly certified cruelty-free. We never test on animals and partner only with ethical suppliers worldwide.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="nl-band">
+    <h2>Join the Beauty Circle</h2>
+    <p>Exclusive offers, beauty tips &amp; early access to new launches — straight to your inbox.</p>
+    <div class="nl-form">
+      <input type="email" placeholder="Enter your email address…">
+      <button class="btn-white" onclick="showToast('Subscribed! Welcome to Violet Beauty.')">
+        Subscribe
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><i class="fa-solid fa-spa"></i> VIOLET BEAUTY</div>
+        <p class="foot-desc">Elevating your beauty ritual with premium, conscious formulations since 2020. Beauty that truly celebrates you.</p>
+        <div class="social-row">
+          <div class="soc-btn"><i class="fa-brands fa-instagram"></i></div>
+          <div class="soc-btn"><i class="fa-brands fa-tiktok"></i></div>
+          <div class="soc-btn"><i class="fa-brands fa-facebook-f"></i></div>
+          <div class="soc-btn"><i class="fa-brands fa-pinterest-p"></i></div>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('products')">Products</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a onclick="filterAndGo('skincare')">Skincare</a></li>
+          <li><a onclick="filterAndGo('lipstick')">Lipstick</a></li>
+          <li><a onclick="filterAndGo('haircare')">Hair Care</a></li>
+          <li><a onclick="filterAndGo('perfume')">Perfume</a></li>
+          <li><a onclick="filterAndGo('others')">Others</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a>FAQ</a></li>
+          <li><a>Shipping Policy</a></li>
+          <li><a>Returns &amp; Refunds</a></li>
+          <li><a>Track Your Order</a></li>
+          <li><a onclick="showPage('contact')">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2025 Violet Beauty. All rights reserved.</div>
+      <div>Privacy Policy · Terms of Service · Cookies</div>
+    </div>
+  </footer>
+</div><!-- /page-home -->
+
+
+<!-- ═══════════════════════════════════════════
+     ABOUT PAGE
+═══════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div>
+      <div class="sec-tag">Our Story</div>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-size:clamp(44px,6vw,72px);font-weight:400;">
+        Beauty with a <em style="font-style:italic;color:var(--blush-dark)">Purpose</em>
+      </h1>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="about-grid">
+      <div class="about-img-frame">
+        <!--
+          ★ REPLACE src with your about/brand lifestyle photo.
+          Recommended: 700 × 900 px (portrait).
+        -->
+        <img src="Image/logo2.jpg" alt="About Violet Beauty"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="img-ph">
+          <i class="fa-solid fa-image"></i>
+          <span style="font-size:12px;opacity:.55">About Photo 700×900</span>
+        </div>
+      </div>
+      <div>
+        <div class="sec-tag">Who We Are</div>
+        <div class="sec-title" style="margin-bottom:20px">Crafting Conscious <em>Beauty</em> Since 2020</div>
+        <p style="color:var(--brown-mid);font-size:15px;line-height:1.8;margin-bottom:14px">Violet Beauty was born from a simple belief: that beauty products should be as kind to your skin as they are to the planet. Our founder, inspired by her grandmother's natural skincare rituals, set out to create a brand that merges modern science with time-honoured botanical wisdom.</p>
+        <p style="color:var(--brown-mid);font-size:15px;line-height:1.8;margin-bottom:14px">Every formula is crafted in small batches, tested by board-certified dermatologists, and made with ingredients you can pronounce and trust.</p>
+        <p style="color:var(--brown-mid);font-size:15px;line-height:1.8;margin-bottom:28px">From our Paris studio, we ship to over 40 countries, bringing conscious beauty to millions worldwide.</p>
+        <button class="btn-primary" onclick="showPage('products')">
+          <i class="fa-solid fa-bag-shopping"></i> Explore Our Products
+        </button>
+      </div>
+    </div>
+  </div>
+
+<!-- TEAM -->
+<div style="background:var(--peach-bg);padding:80px 0">
+  <div style="max-width:1280px;margin:0 auto;padding:0 80px;text-align:center">
+    <div class="sec-tag">Meet the Team</div>
+    <div class="sec-title">The Faces Behind <em>Violet</em></div>
+
+    <div class="team-grid">
+
+      <!-- Member 1 -->
+      <div class="team-card">
+        <div class="team-avatar">
+          <img src="Image/team1.jpg" alt="Sophie Laurent"
+               onerror="this.style.display='none'; this.parentElement.querySelector('.img-ph').style.display='flex';">
+          <div class="img-ph" style="display:none;"><i class="fa-solid fa-user-tie"></i></div>
+        </div>
+        <h3>Khom Sokhim</h3>
+        <span>Founder &amp; CEO</span>
+      </div>
+
+      <!-- Member 2 -->
+      <div class="team-card">
+        <div class="team-avatar">
+          <img src="Image/team2.jpg" alt="Dr Marc Dupont"
+               onerror="this.style.display='none'; this.parentElement.querySelector('.img-ph').style.display='flex';">
+          <div class="img-ph" style="display:none;"><i class="fa-solid fa-user-doctor"></i></div>
+        </div>
+        <h3>See Srey Neang</h3>
+        <span>Head of Formulation</span>
+      </div>
+
+      <!-- Member 3 -->
+      <div class="team-card">
+        <div class="team-avatar">
+          <img src="Image/team5.jpg" alt="Isabelle Chen"
+               onerror="this.style.display='none'; this.parentElement.querySelector('.img-ph').style.display='flex';">
+          <div class="img-ph" style="display:none;"><i class="fa-solid fa-user"></i></div>
+        </div>
+        <h3>Touch Sokleng</h3>
+        <span>Creative Director</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+  <!-- VALUES -->
+  <div class="sec">
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon"><i class="fa-solid fa-earth-asia"></i></div><h3>Our Mission</h3><p>To make high-performance, ethical beauty accessible to everyone — without compromise on quality or sustainability.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fa-solid fa-heart"></i></div><h3>Our Values</h3><p>Integrity, inclusivity, and innovation guide every decision from ingredient sourcing to packaging design.</p></div>
+      <div class="why-card"><div class="why-icon"><i class="fa-solid fa-recycle"></i></div><h3>Sustainability</h3><p>100% recyclable packaging, carbon-neutral shipping, and a commitment to zero waste by 2027.</p></div>
+    </div>
+  </div>
+
+  <div class="nl-band">
+    <h2>Stay in the Loop</h2>
+    <p>News, beauty tips, and exclusive offers — straight to your inbox.</p>
+    <div class="nl-form"><input type="email" placeholder="touchsokleng@gmail.com"><button class="btn-white">Subscribe</button></div>
+  </div>
+
+ <!-- FOOTER -->
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><i class="fa-solid fa-spa"></i> VIOLET BEAUTY</div>
+        <p class="foot-desc">Elevating your beauty ritual with premium, conscious formulations since 2020. Beauty that truly celebrates you.</p>
+        <div class="social-row">
+          <div class="soc-btn"><i class="fa-brands fa-instagram"></i></div>
+          <div class="soc-btn"><i class="fa-brands fa-tiktok"></i></div>
+          <div class="soc-btn"><i class="fa-brands fa-facebook-f"></i></div>
+          <div class="soc-btn"><i class="fa-brands fa-pinterest-p"></i></div>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('products')">Products</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a onclick="filterAndGo('skincare')">Skincare</a></li>
+          <li><a onclick="filterAndGo('lipstick')">Lipstick</a></li>
+          <li><a onclick="filterAndGo('haircare')">Hair Care</a></li>
+          <li><a onclick="filterAndGo('perfume')">Perfume</a></li>
+          <li><a onclick="filterAndGo('others')">Others</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a>FAQ</a></li>
+          <li><a>Shipping Policy</a></li>
+          <li><a>Returns &amp; Refunds</a></li>
+          <li><a>Track Your Order</a></li>
+          <li><a onclick="showPage('contact')">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2025 Violet Beauty. All rights reserved.</div>
+      <div>Privacy Policy · Terms of Service · Cookies</div>
+    </div>
+  </footer>
+</div><!-- /page-about -->
+
+
+<!-- ═══════════════════════════════════════════
+     PRODUCTS PAGE
+═══════════════════════════════════════════ -->
+<div class="page" id="page-products">
+  <div class="prods-hero">
+    <div class="sec-tag" style="color:var(--blush-light)">Our Collection</div>
+    <h1>All <em style="font-style:italic;color:var(--blush-light)">Products</em></h1>
+    <p>Discover our full range of premium beauty essentials</p>
+  </div>
+  <div style="max-width:1280px;margin:0 auto;padding:60px 80px">
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" onclick="filterProducts('all',this)"><i class="fa-solid fa-grid-2"></i> All</button>
+      <button class="filter-btn" onclick="filterProducts('skincare',this)"><i class="fa-solid fa-droplet"></i> Skincare</button>
+      <button class="filter-btn" onclick="filterProducts('lipstick',this)"><i class="fa-solid fa-lips"></i> Lipstick</button>
+      <button class="filter-btn" onclick="filterProducts('haircare',this)"><i class="fa-solid fa-wind"></i> Hair Care</button>
+      <button class="filter-btn" onclick="filterProducts('perfume',this)"><i class="fa-solid fa-bottle-droplet"></i> Perfume</button>
+      <button class="filter-btn" onclick="filterProducts('others',this)"><i class="fa-solid fa-wand-sparkles"></i> Others</button>
+    </div>
+    <div class="prod-grid" id="products-full-grid"></div>
+  </div>
+ <!-- FOOTER -->
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><i class="fa-solid fa-spa"></i> VIOLET BEAUTY</div>
+        <p class="foot-desc">Elevating your beauty ritual with premium, conscious formulations since 2020. Beauty that truly celebrates you.</p>
+        <div class="social-row">
+          <div class="soc-btn"><i class="fa-brands fa-instagram"></i></div>
+          <div class="soc-btn"><i class="fa-brands fa-tiktok"></i></div>
+          <div class="soc-btn"><i class="fa-brands fa-facebook-f"></i></div>
+          <div class="soc-btn"><i class="fa-brands fa-pinterest-p"></i></div>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('products')">Products</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a onclick="filterAndGo('skincare')">Skincare</a></li>
+          <li><a onclick="filterAndGo('lipstick')">Lipstick</a></li>
+          <li><a onclick="filterAndGo('haircare')">Hair Care</a></li>
+          <li><a onclick="filterAndGo('perfume')">Perfume</a></li>
+          <li><a onclick="filterAndGo('others')">Others</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a>FAQ</a></li>
+          <li><a>Shipping Policy</a></li>
+          <li><a>Returns &amp; Refunds</a></li>
+          <li><a>Track Your Order</a></li>
+          <li><a onclick="showPage('contact')">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2025 Violet Beauty. All rights reserved.</div>
+      <div>Privacy Policy · Terms of Service · Cookies</div>
+    </div>
+  </footer>
+</div><!-- /page-products -->
+
+
+<!-- ═══════════════════════════════════════════
+     CONTACT PAGE
+═══════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="sec" style="padding-top:80px">
+    <div style="text-align:center;margin-bottom:60px">
+      <div class="sec-tag">Get in Touch</div>
+      <div class="sec-title">We'd Love to <em>Hear</em> From You</div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Let's Connect</h2>
+        <p style="color:var(--brown-mid);font-size:14px;line-height:1.75;margin-bottom:34px">Have a question about an order, a product recommendation, or just want to say hi? We're here for you.</p>
+        <div class="c-item"><div class="c-icon"><i class="fa-solid fa-location-dot"></i></div><div><strong>Our Studio</strong><span>2002 Street, Sensok, Phom Penh</span></div></div>
+        <div class="c-item"><div class="c-icon"><i class="fa-solid fa-envelope"></i></div><div><strong>Email Us</strong><span>touchsokleng@violetbeauty.com</span></div></div>
+        <div class="c-item"><div class="c-icon"><i class="fa-solid fa-phone"></i></div><div><strong>Call Us</strong><span>+88 87 46 294 (Mon–Fri, 9am–6pm)</span></div></div>
+        <div class="c-item"><div class="c-icon"><i class="fa-solid fa-comment-dots"></i></div><div><strong>Live Chat</strong><span>Available on our website 24/7</span></div></div>
+        <!-- Studio photo -->
+        <div style="margin-top:30px;border-radius:18px;overflow:hidden;height:210px;background:var(--peach-bg);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);">
+
+        <img src="Image/contact_us.png" alt="Our Studio"
+            style="width:100%;height:100%;object-fit:cover;display:block"
+            onerror="this.style.display='none'; document.getElementById('fallback-box').style.display='flex';">
+
+        <!-- fallback -->
+        <div id="fallback-box"
+            style="display:none;flex-direction:column;align-items:center;gap:8px;color:var(--warm-tan);width:100%;height:100%;justify-content:center;">
+          <span style="font-size:14px;opacity:.7">Image not available</span>
+        </div>
+
+      </div>
+      </div>
+
+      <div class="form-card">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:var(--brown);margin-bottom:28px">Send a Message</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Sokleng"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Touch"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="touchsokleng@example.com"></div>
+        <div class="form-group"><label>Subject</label>
+          <select><option>Product Inquiry</option><option>Order Support</option><option>Returns &amp; Refunds</option><option>Partnership</option><option>Other</option></select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Tell us how we can help…"></textarea></div>
+        <button class="btn-primary" style="width:100%;padding:15px;justify-content:center;font-size:15px"
+          onclick="showToast('Message sent! We\'ll respond within 24 hours.')">
+          <i class="fa-solid fa-paper-plane"></i> Send Message
+        </button>
+      </div>
+    </div>
+  </div>
+
+ <!-- FOOTER -->
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><i class="fa-solid fa-spa"></i> VIOLET BEAUTY</div>
+        <p class="foot-desc">Elevating your beauty ritual with premium, conscious formulations since 2020. Beauty that truly celebrates you.</p>
+        <div class="social-row">
+          <div class="soc-btn"><i class="fa-brands fa-instagram"></i></div>
+          <div class="soc-btn"><i class="fa-brands fa-tiktok"></i></div>
+          <div class="soc-btn"><i class="fa-brands fa-facebook-f"></i></div>
+          <div class="soc-btn"><i class="fa-brands fa-pinterest-p"></i></div>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('products')">Products</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a onclick="filterAndGo('skincare')">Skincare</a></li>
+          <li><a onclick="filterAndGo('lipstick')">Lipstick</a></li>
+          <li><a onclick="filterAndGo('haircare')">Hair Care</a></li>
+          <li><a onclick="filterAndGo('perfume')">Perfume</a></li>
+          <li><a onclick="filterAndGo('others')">Others</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a>FAQ</a></li>
+          <li><a>Shipping Policy</a></li>
+          <li><a>Returns &amp; Refunds</a></li>
+          <li><a>Track Your Order</a></li>
+          <li><a onclick="showPage('contact')">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2025 Violet Beauty. All rights reserved.</div>
+      <div>Privacy Policy · Terms of Service · Cookies</div>
+    </div>
+  </footer>
+</div><!-- /page-contact -->
+
+
+<!-- ═══════════════════════════════════════════
+     FAVOURITES PAGE
+═══════════════════════════════════════════ -->
+<div class="page" id="page-favorites">
+  <div class="sec" style="padding-top:80px">
+    <div class="sec-tag">Your Saved Items</div>
+    <div class="sec-title">My <em>Favourites</em></div>
+    <div class="prod-grid" id="favorites-grid" style="margin-top:42px"></div>
+    <div id="favorites-empty" style="text-align:center;padding:80px;color:var(--brown-mid);display:none">
+      <i class="fa-regular fa-heart" style="font-size:52px;color:var(--blush-light);margin-bottom:14px;display:block"></i>
+      <h3 style="font-size:20px;margin-bottom:8px;color:var(--brown)">No favourites yet</h3>
+      <p style="margin-bottom:20px">Heart your favourite products to save them here.</p>
+      <button class="btn-primary" onclick="showPage('products')">
+        <i class="fa-solid fa-bag-shopping"></i> Browse Products
+      </button>
+    </div>
+  </div>
+ <!-- FOOTER -->
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><i class="fa-solid fa-spa"></i> VIOLET BEAUTY</div>
+        <p class="foot-desc">Elevating your beauty ritual with premium, conscious formulations since 2020. Beauty that truly celebrates you.</p>
+        <div class="social-row">
+          <div class="soc-btn"><i class="fa-brands fa-instagram"></i></div>
+          <div class="soc-btn"><i class="fa-brands fa-tiktok"></i></div>
+          <div class="soc-btn"><i class="fa-brands fa-facebook-f"></i></div>
+          <div class="soc-btn"><i class="fa-brands fa-pinterest-p"></i></div>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('products')">Products</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a onclick="filterAndGo('skincare')">Skincare</a></li>
+          <li><a onclick="filterAndGo('lipstick')">Lipstick</a></li>
+          <li><a onclick="filterAndGo('haircare')">Hair Care</a></li>
+          <li><a onclick="filterAndGo('perfume')">Perfume</a></li>
+          <li><a onclick="filterAndGo('others')">Others</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a>FAQ</a></li>
+          <li><a>Shipping Policy</a></li>
+          <li><a>Returns &amp; Refunds</a></li>
+          <li><a>Track Your Order</a></li>
+          <li><a onclick="showPage('contact')">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2025 Violet Beauty. All rights reserved.</div>
+      <div>Privacy Policy · Terms of Service · Cookies</div>
+    </div>
+  </footer>
+</div><!-- /page-favorites -->
+
+
+<!-- ═══════════ CART PANEL ═══════════ -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<div class="cart-panel" id="cart-panel">
+  <div class="panel-head">
+    <h3><i class="fa-solid fa-bag-shopping"></i> Shopping Cart</h3>
+    <button class="close-btn" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cart-body" id="cart-items"></div>
+  <div class="cart-foot" id="cart-footer"></div>
+</div>
+
+<!-- ═══════════ LOGIN PANEL ═══════════ -->
+<div class="login-panel" id="login-panel">
+  <button class="login-close" onclick="toggleLogin()"><i class="fa-solid fa-xmark"></i></button>
+  <div class="login-brand"><i class="fa-solid fa-spa"></i> VIOLET BEAUTY</div>
+  <h2 id="login-title">Welcome Back</h2>
+  <p class="sub-txt" id="login-sub">Sign in to your Violet Beauty account</p>
+
+  <div id="login-fields">
+    <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+    <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;margin-bottom:14px" onclick="handleLogin()">
+      <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+    </button>
+    <div class="divider">or continue with</div>
+    <button class="btn-google"><i class="fa-brands fa-google" style="color:#EA4335"></i> Continue with Google</button>
+    <p style="text-align:center;margin-top:20px;font-size:13px;color:var(--brown-mid)">
+      Don't have an account? <span class="link-txt" onclick="switchForm('signup')">Sign up free</span>
+    </p>
+  </div>
+
+  <div id="signup-fields" style="display:none">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="form-group"><label>First Name</label><input type="text" placeholder="Sophie"></div>
+      <div class="form-group"><label>Last Name</label><input type="text" placeholder="Laurent"></div>
+    </div>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+    <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center;margin-bottom:14px" onclick="handleLogin()">
+      <i class="fa-solid fa-user-plus"></i> Create Account
+    </button>
+    <p style="text-align:center;margin-top:14px;font-size:13px;color:var(--brown-mid)">
+      Already have an account? <span class="link-txt" onclick="switchForm('login')">Sign in</span>
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════ TOAST ═══════════ -->
+<div class="toast" id="toast">
+  <i class="fa-solid fa-circle-check"></i>
+  <span id="toast-msg">Done!</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
